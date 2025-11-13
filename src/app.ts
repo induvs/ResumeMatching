@@ -1,12 +1,27 @@
 import express from "express";
-import jobRoutes from "./routes/jobRoutes";
-import candidateRoutes from "./routes/candidateRoutes";
+import cors from "cors";
+import bodyParser from "body-parser";
+import { ApolloServer } from "@apollo/server";
+import { expressMiddleware } from "@apollo/server/express4";
+import { typeDefs } from "./graphql/schema";
+import { resolvers } from "./graphql/resolvers";
 
-const app = express();
+export async function startServer() {
+    const app = express();
 
-app.use(express.json());
+    const server = new ApolloServer({
+        typeDefs,
+        resolvers,
+    });
 
-app.use("/api/jobs", jobRoutes);
-app.use("/api/candidates", candidateRoutes);
+    await server.start();
 
-export default app;
+    app.use(
+        "/graphql",
+        cors<cors.CorsRequest>(),
+        bodyParser.json(),
+        (expressMiddleware(server) as any)
+    );
+
+    return app;
+}

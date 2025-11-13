@@ -1,23 +1,23 @@
 import OpenAI from "openai";
+import dotenv from "dotenv";
 import { log } from "./logger";
 
-const isProd = process.env.NODE_ENV === "prod";
+dotenv.config();
 
-// Initialize OpenAI only if in production mode
-const openai = isProd
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+const isProd = process.env.NODE_ENV === "prod";
+const openai = isProd ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 export async function generateEmbedding(text: string): Promise<number[]> {
   if (!text?.trim()) throw new Error("Text is empty or undefined");
 
+  // MOCK embeddings when in dev
   if (!isProd) {
-    // Mock 1536-dim embedding for local/dev/testing
+    log("Using MOCK embeddings (DEV mode)", "info");
+
     const mockEmbedding = Array(1536)
       .fill(0)
       .map(() => Math.random() * 2 - 1);
 
-    log(`Using MOCK embedding (length=${mockEmbedding.length})`, "info");
     return mockEmbedding;
   }
 
@@ -29,15 +29,19 @@ export async function generateEmbedding(text: string): Promise<number[]> {
       input: text,
     });
 
-    const embedding = response.data[0].embedding;
+    const embedding = response.data[0]?.embedding;
 
-    if (!embedding || !Array.isArray(embedding)) {
+    if (!Array.isArray(embedding)) {
       throw new Error("Invalid embedding format received from OpenAI");
     }
 
     return embedding;
   } catch (error: any) {
-    log(`Failed to generate embedding: ${error.message}`, "error");
+    log(`Embedding error: ${error.message}`, "error");
     throw error;
   }
+}
+
+export function toPgVector(arr: number[]): string {
+  return `[${arr.join(",")}]`;
 }

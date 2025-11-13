@@ -1,16 +1,22 @@
-import dotenv from "dotenv";
-import app from "./app";
-import { pool } from "./config/db";
+import { initDb } from "./db/init";
+import { log } from "./utils/logger";
+import { startServer } from "./app";
 
-dotenv.config();
+const PORT = process.env.PORT || 4000;
 
-const PORT = process.env.PORT || 3000;
+(async () => {
+  try {
+    // Initialize DB tables
+    await initDb();
+    log("Database tables ensured", "info");
 
-pool.connect()
-  .then(() => {
-    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
-  })
-  .catch((err: any) => {
-    console.error("Database connection failed", err);
+    const app = await startServer();
+
+    app.listen(PORT, () => {
+      log(`Server ready at http://localhost:${PORT}/graphql`, "info");
+    });
+  } catch (error: any) {
+    log(`Failed to initialize server: ${error.message}`, "error");
     process.exit(1);
-  });
+  }
+})();

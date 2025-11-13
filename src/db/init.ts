@@ -1,4 +1,5 @@
-import { pool } from '../config/db';
+import { pool } from "../utils/db";
+import { log } from "../utils/logger";
 
 export async function initDb() {
   await pool.query(`
@@ -20,5 +21,5 @@ export async function initDb() {
     );
   `);
 
-  console.log('Tables ensured');
+  log("Tables ensured", "info");
 }
