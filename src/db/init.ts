@@ -20,5 +20,5 @@ export async function initDb() {
     );
   `);
 
-  console.log('✅ Tables ensured');
+  console.log('Tables ensured');
 }

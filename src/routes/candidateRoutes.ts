@@ -11,7 +11,7 @@ router.post("/", async (req: Request, res: Response) => {
     await addCandidate(name, skills, resumeText);
     res.status(201).json({ message: "Candidate added successfully" });
   } catch (error: any) {
-    console.error("❌ Error adding candidate:", error.message);
+    console.error("Error adding candidate:", error.message);
     res.status(500).json({ error: "Failed to add candidate" });
   }
 });
@@ -27,7 +27,7 @@ router.post("/match", async (req, res) => {
     const matches = await findMatchingJobs(name, skills, resumeText, topK || 5);
     res.json({ matches });
   } catch (error: any) {
-    log(`❌ Error in candidate match route: ${error.message}`, "error");
+    log(`Error in candidate match route: ${error.message}`, "error");
     res.status(500).json({ error: "Failed to find matching jobs" });
   }
 });

@@ -23,7 +23,7 @@ export async function addCandidate(
         if (!Array.isArray(embedding)) throw new Error("Embedding must be an array");
 
         log(
-            `📥 Inserting candidate "${name}" (embedding length: ${embedding.length})`,
+            `Inserting candidate "${name}" (embedding length: ${embedding.length})`,
             "info"
         );
 
@@ -34,9 +34,9 @@ export async function addCandidate(
         );
 
 
-        log(`✅ Candidate ${name} added successfully`, "info");
+        log(`Candidate ${name} added successfully`, "info");
     } catch (error: any) {
-        log(`❌ Error adding candidate: ${error.message}`, "error");
+        log(`Error adding candidate: ${error.message}`, "error");
         throw error;
     }
 }
@@ -63,11 +63,11 @@ export async function findMatchingJobs(
     `;
 
     const result = await pool.query(query, [JSON.stringify(candidateEmbedding), topK]);
-    log(`✅ Found ${result.rows.length} matching jobs`, "info");
+    log(`Found ${result.rows.length} matching jobs`, "info");
 
     return result.rows;
   } catch (error: any) {
-    log(`❌ Error finding matching jobs: ${error.message}`, "error");
+    log(`Error finding matching jobs: ${error.message}`, "error");
     throw error;
   }
 }

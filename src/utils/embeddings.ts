@@ -17,12 +17,12 @@ export async function generateEmbedding(text: string): Promise<number[]> {
       .fill(0)
       .map(() => Math.random() * 2 - 1);
 
-    log(`⚙️ Using MOCK embedding (length=${mockEmbedding.length})`, "info");
+    log(`Using MOCK embedding (length=${mockEmbedding.length})`, "info");
     return mockEmbedding;
   }
 
   try {
-    log(`🔗 Generating REAL embedding using OpenAI`, "info");
+    log(`Generating REAL embedding using OpenAI`, "info");
 
     const response = await openai!.embeddings.create({
       model: "text-embedding-3-small",
@@ -37,7 +37,7 @@ export async function generateEmbedding(text: string): Promise<number[]> {
 
     return embedding;
   } catch (error: any) {
-    log(`❌ Failed to generate embedding: ${error.message}`, "error");
+    log(`Failed to generate embedding: ${error.message}`, "error");
     throw error;
   }
 }

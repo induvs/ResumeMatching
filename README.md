@@ -10,7 +10,7 @@ It demonstrates how to:
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 [Client / Frontend]
 |
 v
@@ -33,7 +33,7 @@ Optionally, the same pattern can integrate with:
 
 ---
 
-## 🧩 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-------------|
@@ -46,23 +46,23 @@ Optionally, the same pattern can integrate with:
 | ORM | Raw SQL via `pg` client |
 
 
-## ⚙️ Setup Instructions
+## Setup Instructions
 
-### 1️⃣ Prerequisites
+### 1. Prerequisites
 - Node.js ≥ 18  
 - PostgreSQL ≥ 15  
 - [pgvector extension](https://github.com/pgvector/pgvector)
 
-Install `pgvector` in your DB:
+1. Install `pgvector` in your DB:
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 
-2️⃣ Clone and install dependencies
+2️. Clone and install dependencies
 git clone https://github.com/your-org/matchingAPI.git
 cd matchingAPI
 npm install
 
-3️⃣ Configure environment variables
+3️. Configure environment variables
 
 Create .env in project root:
 
@@ -71,7 +71,7 @@ DATABASE_URL=postgresql://username:password@localhost:5432/matchingdb
 OPENAI_API_KEY=your_openai_key_here
 NODE_ENV=dev  # use 'prod' for real embeddings
 
-4️⃣ Create database tables
+4️. Create database tables
 CREATE TABLE candidates (
   id SERIAL PRIMARY KEY,
   name TEXT,
@@ -95,7 +95,7 @@ CREATE INDEX jobs_embedding_idx
   ON jobs USING ivfflat (embedding vector_cosine_ops)
   WITH (lists = 100);
 
-🚀 Run the Project
+5. Run the Project
 Development mode
 npm run dev
 
@@ -106,16 +106,14 @@ Build and run production
 npm run build
 npm start
 
-🧪 Running Tests
+Running Tests
 
 Unit tests are written with Jest.
 
-Run all tests:
+Run all tests: npm test
 
-npm test
-
-🧰 API Endpoints
-➕ Add Candidate
+API Endpoints
+1. Add Candidate
 
 POST /candidates
 
@@ -125,7 +123,7 @@ POST /candidates
   "resumeText": "Backend engineer with Azure and Node.js experience..."
 }
 
-➕ Add Job
+2. Add Job
 
 POST /jobs
 
@@ -136,7 +134,7 @@ POST /jobs
 
 🔍 Match Jobs to Candidates
 
-POST /search/jobs
+3. POST /search/jobs
 
 {
   "title": "Azure Cloud Developer",
@@ -157,11 +155,12 @@ Response:
   }
 ]
 
-🧱 Environment Modes
+Environment Modes
 Mode	Behavior
 NODE_ENV=prod	Uses real OpenAI embeddings
 NODE_ENV=dev	Uses mock random embeddings for local development
-🧾 License
+
+License
 
 MIT © 2025 Your Name / Organization
 
@@ -175,7 +174,7 @@ Include CSV export service for analytics
 
 Add job–candidate caching and pagination
 
-🏁 Quick Start Recap
+Quick Start Recap
 # Install dependencies
 npm install
 

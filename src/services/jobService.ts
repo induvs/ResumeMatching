@@ -24,9 +24,9 @@ export async function addJob(title: string, description: string): Promise<void> 
 
     await pool.query(query, [title, description]);
 
-    log(`✅ Job "${title}" successfully added to database`, "info");
+    log(`Job "${title}" successfully added to database`, "info");
   } catch (error: any) {
-    log(`❌ Error adding job: ${error.message}`, "error");
+    log(`Error adding job: ${error.message}`, "error");
     throw error;
   }
 }
@@ -59,10 +59,10 @@ export async function findMatchingCandidates(
 
     const result = await pool.query(query, [JSON.stringify(jobEmbedding), topK]);
 
-    log(`✅ Found ${result.rows.length} matching candidates`, "info");
+    log(`Found ${result.rows.length} matching candidates`, "info");
     return result.rows;
   } catch (error: any) {
-    log(`❌ Error finding matches: ${error.message}`, "error");
+    log(`Error finding matches: ${error.message}`, "error");
     throw error;
   }
 }
