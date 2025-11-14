@@ -1,6 +1,6 @@
 import { initDb } from "./db/init";
 import { log } from "./utils/logger";
-import { startServer } from "./app";
+import startServer from "./app";
 
 const PORT = process.env.PORT || 4000;
 

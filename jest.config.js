@@ -1,10 +1,11 @@
-export default {
+module.exports = {
   preset: "ts-jest",
   testEnvironment: "node",
-  roots: ["<rootDir>/tests"],
-  globals: {
-    "ts-jest": {
-      tsconfig: "tsconfig.test.json"
-    }
+  forceExit: true,
+  clearMocks: true,
+  restoreMocks: true,
+  resetMocks: true,
+  moduleNameMapper: {
+    "^src/(.*)$": "<rootDir>/src/$1"
   }
 };

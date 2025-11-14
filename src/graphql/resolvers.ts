@@ -1,6 +1,6 @@
 import { candidateController } from "../controllers/candidateController";
 import { jobController } from "../controllers/jobController";
-import { matchController } from "../controllers/matchController";
+import matchController from "../controllers/matchController";
 
 export const resolvers = {
   Query: {

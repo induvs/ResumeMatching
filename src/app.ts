@@ -25,3 +25,4 @@ export async function startServer() {
 
     return app;
 }
+export default startServer;

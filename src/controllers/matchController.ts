@@ -1,11 +1,14 @@
-import { findMatchingCandidates, findMatchingJobs } from "../services/matchingService";
+import { findMatchingCandidates as svcFind, findMatchingJobs as svcJobs } from "../services/matchingService";
 
-export const matchController = {
-  findMatchingCandidates: async (_: any, { jobDescription }: any) => {
-    return await findMatchingCandidates(jobDescription);
-  },
+export const findMatchingCandidates = async (_: any, args: any) => {
+  return svcFind(args.jobDescription);
+};
 
-  findMatchingJobs: async (_: any, { candidateProfile }: any) => {
-    return await findMatchingJobs(candidateProfile);
-  },
+export const findMatchingJobs = async (_: any, args: any) => {
+  return svcJobs(args.candidateProfile);
+};
+
+export default {
+  findMatchingCandidates,
+  findMatchingJobs
 };
